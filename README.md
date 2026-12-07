@@ -6,6 +6,8 @@ Una aplicación web instalable que ayuda a elegir el siguiente paso cuando te si
 
 [![Diagrama de arquitectura con los límites de GitHub, AWS, el navegador y Google](assets/arquitectura.png)](assets/arquitectura.svg)
 
+**Estado del despliegue.** El sitio publicado está activo en Amplify Hosting. El repositorio tiene la configuración de compilación nativa y la conexión oficial con GitHub está pendiente de autorización. El diagrama muestra el flujo una vez conectado.
+
 ## Qué hace
 
 | Estado | Energía | Claridad | Paso |

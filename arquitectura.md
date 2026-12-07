@@ -6,12 +6,14 @@ El sitio es una PWA estática escrita en HTML, CSS y JavaScript. Amplify Hosting
 
 ## Dos flujos
 
-### Publicación
+### Publicación nativa
 
-1. Un cambio en `main` inicia el workflow de GitHub Actions. También puede ejecutarse manualmente.
-2. El runner comprueba la sintaxis de JavaScript, ejecuta la compilación y empaqueta el contenido de `dist/` como ZIP.
-3. GitHub emite un token OIDC para el job. AWS STS lo canjea por credenciales temporales de un rol IAM. El rol exige la audiencia de STS y el identificador del repositorio con la rama `main`.
-4. El runner obtiene la URL de subida de Amplify, sube el ZIP, inicia el despliegue y consulta el estado hasta que termina. Amplify sirve el nuevo sitio desde su dominio HTTPS.
+La versión actual ya está alojada en Amplify Hosting. Este flujo describe el despliegue automático una vez autorizada la conexión oficial con el repositorio.
+
+1. La aplicación oficial de AWS Amplify en GitHub recibe acceso al repositorio privado seleccionado.
+2. Un cambio en `main` inicia una compilación en Amplify Hosting. Amplify obtiene el código y ejecuta el archivo `amplify.yml` del repositorio.
+3. El build comprueba la sintaxis de JavaScript, ejecuta `node scripts/build.mjs` y genera `dist/`.
+4. Amplify publica los archivos desde el dominio HTTPS de la rama. El historial de compilaciones y sus logs se consultan en Amplify.
 
 ### Uso y sincronización
 
@@ -38,7 +40,7 @@ La sincronización está pensada para uso personal. Dos dispositivos que envían
 ## Decisiones
 
 - **Hosting estático.** Permite instalar la app y ofrecer el flujo local sin gestionar servidores de aplicación ni una base de datos en AWS.
-- **OIDC para publicar.** GitHub Actions obtiene acceso temporal limitado a una sola rama de Amplify. La URL de subida del despliegue se enmascara en los logs.
+- **Integración oficial para publicar.** Amplify tiene a cargo la compilación, la publicación y los logs. El acceso de GitHub se limita al repositorio de la app y Amplify despliega la rama elegida.
 - **API de Sheets desde el navegador.** Esta ruta usa un solo consentimiento de Google y acceso por archivo. Apps Script es otra forma de hacer integraciones con Sheets y requeriría definir cómo autorizar las llamadas de la PWA a ese script.
 - **Historial local con sincronización opcional.** Permite usar la app sin una cuenta de Google y recuperar registros en otro dispositivo después de conectar la misma cuenta. Los datos locales dependen del almacenamiento del navegador.
 
